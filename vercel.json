@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/chat", "destination": "/main.py" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ]
+}
