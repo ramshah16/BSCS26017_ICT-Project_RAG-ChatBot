@@ -1,6 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/chat", "destination": "/main.py" },
-    { "source": "/(.*)", "destination": "/public/$1" }
-  ]
+  "functions": {
+    "main.py": {
+      "includeFiles": "public/**"
+    }
+  }
 }
