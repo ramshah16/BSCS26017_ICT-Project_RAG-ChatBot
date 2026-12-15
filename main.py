@@ -45,7 +45,7 @@ chat_histories = {}
 # 3. Prompts
 # ---------------------------------------------------------------
 SYSTEM_PROMPT = """
-Paste your system prompt from the previous lab here.
+
 """
 
 # The safety rules: these always apply
@@ -138,11 +138,9 @@ def chat(request: ChatRequest):
 # ---------------------------------------------------------------
 # 6. Open the test page at http://127.0.0.1:8000
 # ---------------------------------------------------------------
-@app.get("/")
-def home():
-    return FileResponse("public/index.html")
-
-import os
-
 if os.path.isdir("public"):
+    @app.get("/")
+    def home():
+        return FileResponse("public/index.html")
+
     app.mount("/", StaticFiles(directory="public", html=True), name="public")
