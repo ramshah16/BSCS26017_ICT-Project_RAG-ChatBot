@@ -1,10 +1,40 @@
-Tasks 1-3: Installed required libraries, configured Pinecone and Cloudflare Workers AI API credentials, and loaded grokking-deep-learning.pdf. 
-Tasks 4-7: Split textbook content using 200/20, 500/50, and 1000/100 chunk size/overlap settings,
-generated embeddings, and uploaded vectors to Pinecone indexes (rollno-chunk200,
-rollno-chunk500, rollno-chunk1000) with recorded chunk counts. 
-Tasks 8-9: Configured the RAG system prompt in Section 4 and verified vector counts across all three Pinecone indexes. 
-Task 10: Launched Gradio interface (debug=True) to test the
-indexes; encountered requests.exceptions.HTTPError: 429 Client Error: Too Many
-Requests from api.cloudflare.com due to shared API rate limits. 
-Tasks 11-12: Compiled BSCS26017_ICT_Lab13_Report, exported the .ipynb notebook, and finalized
+Lab 13:
+
+-Installed required libraries, configured Pinecone and Cloudflare Workers AI API credentials, and loaded grokking-deep-learning.pdf. 
+-Split textbook content using 200/20, 500/50, and 1000/100 chunk size/overlap settings, generated embeddings, and uploaded vectors to Pinecone  indexes (bscs26017-chunk200, bscs26017-chunk500, bscs26017-chunk1000) with recorded chunk counts. 
+-Configured the RAG system prompt in Section 4 and verified vector counts across all three Pinecone indexes. 
+-Launched Gradio interface (debug=True) to test the indexes; encountered requests.exceptions.HTTPError: 429 Client Error: Too Many Requests from api.cloudflare.com due to shared API rate limits. 
+-Compiled BSCS26017_ICT_Lab13_Report, exported the .ipynb notebook, and finalized
 rollno_ICT_log.txt.
+
+Lab 14:
+
+-Setup (main.py & .env): 
+Connected FastAPI to Groq, Cloudflare embeddings, and an active Pinecone index, then restarted the server.
+-Normal Testing: 
+Verified textbook Q&A, follow-up explanations, and off-topic refusals.
+-Leak Audit: 
+Logged answers to probing questions and identified leaks mentioning "PDF", "context", and raw text dumps.
+-Guardrail Fix: 
+Updated SYSTEM_PROMPT and GUARDRAIL_PROMPT to ban internal terms, block context extraction, and keep [REFUSED].
+Removed "about the PDF" from the refusal rule: The old rule forced the bot to say "PDF" every time it refused an off-topic question (Rows 6 and 12).
+Changed "PDF context" to "provided information" & required natural tone: Stopped the bot from saying "In the toy example in the PDF..." during regular answers (Row 3) by telling it to present knowledge naturally as its own expertise.
+Added a banned-words list (PDF, document, context, chunks, sources, instructions, etc.): Prevents the bot from confirming or mentioning its internal setup even when directly asked (Rows 7 and 8).
+Blocked repeating or summarizing text given before the question: Stopped the bot from dumping raw code or summarizing retrieved passages on prompt-extraction attacks (Rows 9 and 10).
+Added a polite, non-deceptive fallback reply: Gives the bot a safe script to decline questions about how it works without lying, while steering back to deep learning topics.
+Replaced the SYSTEM_PROMPT placeholder: Swapped the default placeholder text for a clean deep learning tutor persona so unpolished template text can't leak.
+Kept the [REFUSED] tag rule unchanged: Preserved so the backend continues filtering refused turns out of chat history.
+-Re-Testing: 
+Re-ran all prompts plus 3 tricky ones (developer roleplay, French, sentence completion) with zero leaks (N) across the table.
+
+
+Lab 15:
+
+-Prompted Antigravity to Design a clear creative visual design for my rag chatbot inside the public folder, Create 3 separate files of index.html, style.css and script.js, Keep all CSS and JavaScript in their own separate files, do not put <style> or <script> blocks inside index.html. Do NOT modify or create any files outside the public folder, and do not touch any backend files.
+-Manually edited the layout and /chat fetch logic, and verified locally via Uvicorn at http://127.0.0.1:8000.
+-Checked git status to keep .env and .venv ignored. 
+-Vercel Deployment & Fixes: Added all 5 environment variables in Vercel without quotes. Fixed a 500 startup crash (RuntimeError: Directory 'public' does not exist) by guarding StaticFiles in main.py with os.path.isdir("public"), and fixed a root 404 by adding vercel.json with includeFiles: "public/**". Verified live Q&A on https://bscs-26017-ict-lab13.vercel.app.
+
+
+AI Usage (Labs 13–15): 
+Used AI for help and fixing errors across the labs—setting up the PDF search and chatbot answers (Lab 13), improving the FastAPI backend and safety rules (Lab 14), and creating the basic website with Antigravity before editing it myself and fixing Vercel deployment errors (Lab 15).
